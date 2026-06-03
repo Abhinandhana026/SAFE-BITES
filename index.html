@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeBites – Food Expiry Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo-group">
+          <span class="logo-icon">🥬</span>
+          <div>
+            <h1 class="site-title">SafeBites</h1>
+            <p class="site-subtitle">Food Expiry Tracker</p>
+          </div>
+        </div>
+        <div class="header-stats" id="header-stats">
+          <div class="stat-chip" id="stat-total"><span>0</span> items</div>
+          <div class="stat-chip urgent" id="stat-urgent" style="display:none"><span>0</span> expiring soon</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+
+      <!-- Left column -->
+      <section class="left-col">
+
+        <!-- Add Item Card -->
+        <div class="card add-card">
+          <h2 class="card-title">Add Grocery Item</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="item-name">Item Name</label>
+              <input type="text" id="item-name" placeholder="e.g. Tomato" autocomplete="off" maxlength="60">
+            </div>
+            <div class="field field-sm">
+              <label for="quantity">Qty</label>
+              <input type="number" id="quantity" placeholder="1" min="1" max="999" step="1">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="expiry-date">Expiry Date</label>
+              <input type="date" id="expiry-date">
+            </div>
+            <button class="btn-add" id="add-btn" onclick="addItem()">
+              <span>+ Add Item</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grocery List Card -->
+        <div class="card list-card">
+          <div class="card-title-row">
+            <h2 class="card-title">🧺 Your Groceries</h2>
+            <div class="legend">
+              <span class="legend-dot green"></span>Safe
+              <span class="legend-dot yellow"></span>Soon
+              <span class="legend-dot red"></span>Urgent
+              <span class="legend-dot dark"></span>Expired
+            </div>
+          </div>
+          <ul id="food-items"></ul>
+        </div>
+
+      </section>
+
+      <!-- Right column -->
+      <section class="right-col">
+
+        <div class="card recipe-card-wrap">
+          <div class="recipe-header-row">
+            <div>
+              <h2 class="card-title">🤖 AI Recipe Suggestions</h2>
+              <p class="recipe-subtitle">Recipes using your items expiring within 4 days</p>
+            </div>
+            <button class="btn-refresh" id="refresh-btn" onclick="generateRecipeSuggestions()" title="Refresh recipes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0114.36-3.36L23 10M1 14l5.13 4.36A9 9 0 0020.49 15"/>
+              </svg>
+            </button>
+          </div>
+          <div id="recipe-output">
+            <p class="empty-state">Add items expiring soon and AI will suggest recipes!</p>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
